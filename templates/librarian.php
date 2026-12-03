@@ -27,7 +27,7 @@
         </thead>
         <tbody>
         <?php foreach ($loans as $l): ?>
-            <?php $late = strtotime($l['due_at']) < time(); ?>
+            <?php $late = $l['due_at'] < date('Y-m-d'); ?>
             <tr class="<?= $late ? 'row-late' : '' ?>" data-loan-id="<?= $l['id'] ?>">
                 <td><?= e($l['full_name']) ?><br><span class="muted"><?= e($l['email']) ?></span></td>
                 <td><?= e($l['title']) ?></td>
