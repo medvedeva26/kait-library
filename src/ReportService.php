@@ -75,11 +75,11 @@ class ReportService
 
     public static function stats()
     {
-        return [
-            'books' => Database::fetchOne('SELECT COUNT(*) AS cnt FROM books')['cnt'],
-            'copies' => Database::fetchOne('SELECT COUNT(*) AS cnt FROM copies')['cnt'],
-            'readers' => Database::fetchOne("SELECT COUNT(*) AS cnt FROM users WHERE role = 'reader'")['cnt'],
-            'active_loans' => Database::fetchOne('SELECT COUNT(*) AS cnt FROM loans WHERE returned_at IS NULL')['cnt'],
-        ];
+        return Database::fetchOne(
+            "SELECT (SELECT COUNT(*) FROM books) AS books,
+                    (SELECT COUNT(*) FROM copies) AS copies,
+                    (SELECT COUNT(*) FROM users WHERE role = 'reader') AS readers,
+                    (SELECT COUNT(*) FROM loans WHERE returned_at IS NULL) AS active_loans"
+        );
     }
 }
