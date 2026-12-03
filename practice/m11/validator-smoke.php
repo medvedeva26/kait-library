@@ -4,7 +4,7 @@ require __DIR__ . '/../../src/Validator.php';
 
 $cases = [
     ['valid', 'reader@example.test', false],
-    ['empty', '', false],
+    ['empty', '', true],
     ['invalid format', 'reader', true],
 ];
 $failed = 0;
