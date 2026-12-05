@@ -9,8 +9,11 @@
             <input type="email" name="email" required maxlength="150" value="<?= e($_POST['email'] ?? '') ?>">
             <?php if (!empty($errors['email'])): ?><span class="field-error"><?= e($errors['email']) ?></span><?php endif; ?>
         </label>
-        <label>Пароль (не менее 6 символов)
-            <input type="password" name="password" required minlength="6">
+        <label>
+            <span id="password-label">Пароль</span>
+            <input type="password" name="password" required minlength="6" autocomplete="new-password"
+                   aria-labelledby="password-label" aria-describedby="password-hint">
+            <small id="password-hint" class="muted">Введите не менее 6 символов</small>
             <?php if (!empty($errors['password'])): ?><span class="field-error"><?= e($errors['password']) ?></span><?php endif; ?>
         </label>
         <label>Категория
